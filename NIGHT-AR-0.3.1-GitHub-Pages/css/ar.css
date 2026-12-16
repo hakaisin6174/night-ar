@@ -1,0 +1,52 @@
+#overlay {position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:2}
+#overlay>div {position:absolute; transform:translate(-50%,-50%); width:96px; text-align:center; font:12px/1.35 var(--mono); color:white; filter:drop-shadow(0 1px 3px black)}
+#overlay svg {display:block; width:var(--size); margin:auto}
+#overlay i {display:block; font: bold 30px/1 sans-serif; color:var(--cyan)}
+#overlay b,#overlay small {display:block; background:#06121be8; padding:2px; border-radius:4px}
+#overlay small {font:10px/1.3 sans-serif}
+#overlay svg+ b {position:absolute; top:100%; width:100%}
+#overlay svg~small {position:absolute; top:calc(100% + 20px); width:100%}
+.viewfinder {flex-direction:column;align-items:center;justify-content:space-between}
+#arStatus {font-size:11px; background:#08131bd9; color:var(--amber); padding:4px 7px; border-radius:5px}
+.extras {display:flex;gap:6px;margin-bottom:6px}
+.extras button {flex:auto; padding:0 6px; min-height:38px}
+dialog,#simulation {background:#0c1820; color:var(--text);border:1px solid #43676c; border-radius:14px; padding:16px; width:min(94vw,520px);max-height:85dvh;overflow:auto}
+dialog::backdrop {background:#020609b0}
+dialog h2 {font-size:18px; margin:10px 0 20px}
+dialog p,#simulation p {font-size:12px; margin:10px 0; color:var(--muted);overflow-wrap:anywhere}
+.close,#exitDemo {float:right}
+dialog form,#demoForm {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+label {display:block; font-size:12px;color:#bdd1d8}
+input,select {display:block; color:var(--text);background:#071116;border:1px solid #365663;border-radius:6px;width:100%;font-size:16px;padding:7px 4px;margin-top:4px}
+input[type=checkbox] {width:24px;height:24px}
+#saved button {margin-left:8px}
+#saveNotice,#configNotice {color:var(--amber)}
+#simulation {position:fixed;bottom:0;left:50%;transform:translateX(-50%);z-index:4;max-height:31dvh;padding:10px 14px max(10px,env(safe-area-inset-bottom))}
+#simHeading {font:600 14px var(--mono);color:var(--cyan)}
+#demoForm {grid-template-columns:repeat(3,minmax(0,1fr))}
+.sim .readings,.sim .statuses,.sim .compass,.sim .gps-chip,.sim .view-label,.sim .controls button:not(#debug-toggle),.sim #register,.sim #simulate,.sim .safety {display:none}
+.sim .dashboard {display:block}
+.sim #overlay {z-index:1}
+.sim footer,.sim .masthead {position:relative;z-index:3}
+.sim #arStatus {position:relative;z-index:3}
+#simulation {z-index:4}
+.sim footer {display:flex;gap:6px;justify-content:center}
+.sim .viewfinder {margin:8px 0}
+.sim .extras button {min-height:44px}
+.debug-panel {position:relative;z-index:5}
+.sim .debug-panel {margin-bottom:32dvh}
+.sim .rates,.sim #gps-chart,.sim #chart-description,.sim .errors,.sim .debug-panel h3 {display:none}
+body:has(#debug-panel:not([hidden])) #overlay {visibility:hidden}
+@media (orientation:landscape) and (max-height:500px) {
+  .dashboard {width:100%;display:block}
+  .dashboard:not(:has(.debug-panel:not([hidden]))) .readings-grid {margin-top:58vh}
+  .dashboard .compass,.dashboard .statuses {width:26vw}
+  .dashboard .statuses {grid-template-columns:1fr 1fr}
+  .viewfinder {position:absolute;top:10px;left:30%;width:40%}
+  .view-label {display:none}
+  footer {position:fixed;right:max(8px,env(safe-area-inset-right));bottom:8px;width:26vw;z-index:3}
+  .extras,.controls {display:grid;grid-template-columns:1fr 1fr}
+  #start,#simulate {grid-column:span 2}
+  #simulation {left:0;transform:none;width:28vw;max-height:75dvh}
+  #demoForm {grid-template-columns:1fr 1fr}
+}
