@@ -1,0 +1,68 @@
+:root {--bottom:calc(54px + env(safe-area-inset-bottom));--left:max(10px,env(safe-area-inset-left));--right:max(10px,env(safe-area-inset-right));--top:max(10px,env(safe-area-inset-top))}
+#tabs {position:fixed;inset:auto 0 0;z-index:10;display:flex;padding:4px var(--right) max(5px,env(safe-area-inset-bottom)) var(--left);background:#08121bf7;border-top:1px solid var(--line)}
+#tabs button {flex:1;background:transparent;border:0;color:var(--muted);font-size:14px}
+#tabs [aria-current=page] {background:#143138;color:var(--cyan)}
+.dashboard {padding-bottom:calc(var(--bottom) + 8px)}
+.extras button {padding:0 3px;min-height:44px}
+.sim #tabs,.clean #tabs,.clean .scene-grid,.clean .scene-shade,.clean .reticle,.clean #simulation,.clean .dashboard>*:not(.viewfinder,.readings),.clean .view-label,.clean .readings-grid,.managing .dashboard,.managing #overlay {display:none!important}
+body.clean,body.managing {overflow:hidden}
+.clean .dashboard {display:block;position:fixed;inset:0;min-height:0;width:auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;z-index:4}
+.clean .viewfinder,.clean .readings {position:fixed;left:var(--left);right:var(--right);top:var(--top);width:auto;align-items:start;margin:0;pointer-events:none}
+.clean .readings {top:auto;bottom:max(10px,env(safe-area-inset-bottom));max-height:30dvh;overflow:auto;pointer-events:auto}
+.clean #arStatus {max-width:calc(100% - 82px);background:#06121ac9}
+#back {position:fixed;right:var(--right);top:var(--top);z-index:11;color:var(--cyan)}
+.clean #overlay svg {opacity:var(--alpha);position:relative;left:50%;transform:translateX(-50%);margin:0}
+.clean #overlay :is(b,small):empty {display:none}
+.clean #overlay b:empty+small {top:100%}
+#overlay small {overflow-wrap:anywhere}
+fieldset,#filters {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+fieldset {grid-column:1/-1;border:1px solid var(--line);border-radius:10px;min-width:0}
+legend,#count,#point,#aim output {color:var(--cyan)}
+.page {position:fixed;inset:0 0 var(--bottom);z-index:6;padding:var(--top) var(--right) 6px var(--left);background:#071118;overflow:auto}
+#listPage>* {max-width:720px;margin:10px auto}
+#mapPage {display:flex;flex-direction:column;gap:5px}
+#map {flex:1;min-height:105px;isolation:isolate;background:#192d35;border-radius:12px}
+#map .leaflet-tile-pane {filter:brightness(.74) saturate(.8)}
+#map .leaflet-control-attribution {background:#fff;color:#13262d}
+#map .leaflet-control-scale-line {color:#111}
+#map .symbol svg,#map .blueDot svg {overflow:visible;display:block;width:100%;filter:drop-shadow(0 1px 2px #03151f)}
+#map .draft {outline:3px dashed cyan;border-radius:50%}
+.blueDot {border:2px solid white;background:#057bff;border-radius:50%}
+.bar,#aim {display:flex;gap:4px;align-items:center;font-size:12px}
+.bar button {flex:auto;padding:0 5px}
+#aim input {flex:1;width:30%}
+#point {font:12px var(--mono)}
+#fix,#tileError {font-size:12px;color:var(--amber)}
+article {border:1px solid var(--line);padding:12px;border-radius:12px;background:var(--panel);margin-bottom:10px;overflow-wrap:anywhere}
+article svg,#card svg {width:44px;float:left;margin-right:12px}
+article p,#card p {white-space:pre-wrap;font-size:13px;color:var(--muted);margin:6px 0 14px}
+article button,#card button {margin-right:4px}
+#clear {color:var(--error)}
+@media (orientation:landscape) and (max-height:500px){
+ body:not(.sim) footer {bottom:var(--bottom)}
+ .extras button {min-height:36px}
+ #mapPage {display:grid;grid-template-columns:1fr 185px;grid-template-rows:auto auto 1fr auto auto}
+ #map {grid-row:1/6;grid-column:1}
+ #mapPage .bar {flex-wrap:wrap}
+ #aim {flex-wrap:wrap}
+}
+@media(max-height:800px) and (orientation:portrait){
+ .dashboard {gap:5px;grid-template-rows:auto auto auto minmax(70px,1fr) auto auto}
+}
+#registerForm input[type=range],#aim input {min-height:38px;accent-color:var(--cyan)}
+#saved {overflow-wrap:anywhere;font-size:12px;color:var(--muted)}
+#map .leaflet-control-zoom a {height:42px;width:42px;line-height:42px}
+#follow[aria-pressed=true] {color:var(--cyan)}
+.clean #overlay small {color:#ffd08d}
+#mapPage .bar {flex-wrap:wrap}
+#mapPage .bar button {white-space:nowrap}
+@media(max-width:370px){
+ #mapPage .bar button {padding-inline:3px;font-size:11px}
+ .extras button {font-size:11px}
+}
+@media(orientation:landscape) and (max-height:500px) {
+ #mapPage {grid-template-columns:minmax(0,1fr) 198px}
+ #mapPage .bar button,#aim button {min-height:36px}
+ .sim footer {width:40vw}
+}
+
